@@ -17,12 +17,6 @@ let
     map (x: "${pfx}${padn 2 x}") (lib.lists.range lb ub);
   serverNames = (serverrange "mc" 18 21) ++ (serverrange "borg" 1 24) ++ (serverrange "xinu" 1 21);
   servers = builtins.listToAttrs (map purdueCSSystem serverNames) // {
-    "cs426" = {
-      hostname = "localhost";
-      user = "cs426";
-      port = 4235;
-      proxyJump = "mc20";
-    };
     "vulcan" = {
       hostname = "vulcan.moe";
       user = "mukul";
@@ -31,12 +25,6 @@ let
     "vps" = {
       hostname = "vps.mukulagarwal.net";
       user = "mukul";
-    };
-    "millet" = {
-      hostname = "millet.internal";
-      port = 2350;
-      user = "mukul";
-      forwardAgent = true;
     };
     "gh-test" = {
       hostname = "github.com";
