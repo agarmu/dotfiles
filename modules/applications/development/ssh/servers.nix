@@ -8,7 +8,6 @@ let
     value = {
       hostname = "${sn}.cs.purdue.edu";
       user = purdueUsername;
-      forwardAgent = true;
       proxyJump = "data";
     };
   };
@@ -33,18 +32,15 @@ let
     "scholar" = {
       hostname = "scholar.rcac.purdue.edu";
       user = "agarw396";
-      forwardAgent = true;
       proxyJump = "data";
     };
     "data" = {
       hostname = "data.cs.purdue.edu";
       user = "agarw396";
-      forwardAgent = true;
     };
     "phack" = {
       hostname = "phack.sh";
       user = "mukul";
-      forwardAgent = true;
       port = 10022;
     };
   };
