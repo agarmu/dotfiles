@@ -57,6 +57,7 @@
             "[typescript]"."editor.defaultFormatter" = "esbenp.prettier-vscode";
             "[typescriptreact]"."editor.defaultFormatter" = "esbenp.prettier-vscode";
             "[typst]"."editor.defaultFormatter" = "myriad-dreamin.tinymist";
+            "ocaml.sandbox".kind = "global";
             "haskell.manageHLS" = "PATH";
             "telemetry.telemetryLevel" = "off";
             "redhat.telemetry.enabled" = false;
