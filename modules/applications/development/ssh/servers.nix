@@ -15,6 +15,9 @@ let
     pfx: lb: ub:
     map (x: "${pfx}${padn 2 x}") (lib.lists.range lb ub);
   serverNames = (serverrange "mc" 18 21) ++ (serverrange "borg" 1 24) ++ (serverrange "xinu" 1 21);
+  github = {
+    PubkeyAcceptedAlgorithms = "-ssh-mldsa44-ed25519*";
+  };
   servers = builtins.listToAttrs (map purdueCSSystem serverNames) // {
     "vulcan" = {
       hostname = "vulcan.moe";
@@ -25,7 +28,8 @@ let
       hostname = "vps.mukulagarwal.net";
       user = "mukul";
     };
-    "gh-test" = {
+    "github.com" = github;
+    "gh-test" = github // {
       hostname = "github.com";
       user = "git";
     };
