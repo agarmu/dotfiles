@@ -33,6 +33,17 @@
             jj-view.jj-view
           ];
           userSettings = {
+            "editor.fontFamily" = "Nordwand Mono";
+            "terminal.integrated.fontFamily" = "Nordwand Mono";
+            "editor.fontSize" = 16;
+            "terminal.integrated.fontSize" = 16;
+            "debug.console.fontSize" = 16;
+            "markdown.preview.fontSize" = 16;
+            "scm.inputFontSize" = 16;
+            "chat.editor.fontSize" = 16;
+            "notebook.markup.fontSize" = 16;
+            "editor.inlayHints.fontSize" = 16;
+            "editor.codeLensFontSize" = 16;
             "python.languageServer" = "None";
             "python.defaultInterpreterPath" = "\${workspaceFolder}/.venv/bin/python";
             "[python]"."editor.defaultFormatter" = "charliermarsh.ruff";

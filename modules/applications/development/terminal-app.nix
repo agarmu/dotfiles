@@ -10,7 +10,7 @@
       profileName = "catppuccin-mocha";
       terminalTheme = pkgs.catppuccin-terminal.override {
         font = "${pkgs.nordwand-mono}/share/fonts/truetype/NordwandMono-Regular.ttf";
-        fontSize = 12;
+        fontSize = 16;
       };
       user = lib.escapeShellArg config.system.primaryUser;
     in
