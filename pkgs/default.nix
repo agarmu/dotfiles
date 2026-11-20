@@ -15,6 +15,7 @@ in
   imgblur = callPackage ./imgblur { };
   iosevka-kian = callPackage ./iosevka-kian { };
   iosevka-kian-bin = callPackage ./iosevka-kian-bin { };
+  jj-snap = callPackage ./jj-snap { };
   kpfonts = callPackage ./kpfonts { };
   # kent-class-download = callPackage ./kent-class-download { };
   # lazymake = callPackage ./lazymake { };

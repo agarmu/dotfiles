@@ -14,7 +14,24 @@
   };
 
   flake.modules.homeManager.dev =
-    { pkgs, ... }:
+    {
+      pkgs,
+      lib,
+      config,
+      ...
+    }:
+    let
+      jjSnapshotHook = [
+        {
+          hooks = [
+            {
+              type = "command";
+              command = lib.getExe pkgs.jj-snap;
+            }
+          ];
+        }
+      ];
+    in
     {
       imports = [ inputs.agent-skills.homeManagerModules.default ];
 
@@ -55,6 +72,7 @@
               ];
             }
           ];
+          hooks.PostToolUse = jjSnapshotHook;
           permissions.defaultMode = "auto";
           sandbox = {
             enabled = true;
@@ -68,6 +86,7 @@
       programs.codex = {
         enable = true;
         mutableSettings = true;
+        hooks.PostToolUse = jjSnapshotHook;
         settings = {
           features.daemon_auto_start = false;
           web_search = "live";
