@@ -31,6 +31,11 @@
             esbenp.prettier-vscode
             ms-azuretools.vscode-docker
             jj-view.jj-view
+            rust-lang.rust-analyzer
+            ocamllabs.ocaml-platform
+            haskell.haskell
+            justusadam.language-haskell
+            mkhl.direnv
           ];
           userSettings = {
             "editor.fontFamily" = "Nordwand Mono";
@@ -52,6 +57,7 @@
             "[typescript]"."editor.defaultFormatter" = "esbenp.prettier-vscode";
             "[typescriptreact]"."editor.defaultFormatter" = "esbenp.prettier-vscode";
             "[typst]"."editor.defaultFormatter" = "myriad-dreamin.tinymist";
+            "haskell.manageHLS" = "PATH";
             "tinymist.serverPath" = "${pkgs.tinymist}/bin/tinymist";
           };
         };
