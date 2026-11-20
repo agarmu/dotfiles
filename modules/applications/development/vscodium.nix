@@ -1,4 +1,13 @@
+{ inputs, ... }:
 {
+  flake-file.inputs.nix-vscode-extensions = {
+    url = "github:nix-community/nix-vscode-extensions";
+    inputs.nixpkgs.follows = "nixpkgs";
+  };
+
+  flake.modules.nixos.base.nixpkgs.overlays = [ inputs.nix-vscode-extensions.overlays.default ];
+  flake.modules.darwin.base.nixpkgs.overlays = [ inputs.nix-vscode-extensions.overlays.default ];
+
   flake.modules.homeManager.gui =
     { pkgs, ... }:
     {
@@ -9,7 +18,7 @@
         profiles.default = {
           enableUpdateCheck = false;
           enableExtensionUpdateCheck = false;
-          extensions = with pkgs.vscode-extensions; [
+          extensions = with pkgs.open-vsx; [
             myriad-dreamin.tinymist
             james-yu.latex-workshop
             redhat.vscode-yaml
@@ -21,6 +30,7 @@
             dbaeumer.vscode-eslint
             esbenp.prettier-vscode
             ms-azuretools.vscode-docker
+            jj-view.jj-view
           ];
           userSettings = {
             "python.languageServer" = "None";
