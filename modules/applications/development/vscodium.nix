@@ -58,6 +58,8 @@
             "[typescriptreact]"."editor.defaultFormatter" = "esbenp.prettier-vscode";
             "[typst]"."editor.defaultFormatter" = "myriad-dreamin.tinymist";
             "haskell.manageHLS" = "PATH";
+            "telemetry.telemetryLevel" = "off";
+            "redhat.telemetry.enabled" = false;
             "tinymist.serverPath" = "${pkgs.tinymist}/bin/tinymist";
           };
         };
