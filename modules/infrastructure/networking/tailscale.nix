@@ -34,6 +34,8 @@ in
   };
   flake.modules.darwin.base = {
     services.tailscale.enable = true;
+    # tailscaled manages this file directly
+    environment.etc."resolver/ts.net".enable = false;
   };
 
   flake.modules.homeManager.linuxGui = {
