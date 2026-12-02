@@ -18,11 +18,5 @@ _: {
         enable = true;
         extraPortals = [ pkgs.xdg-desktop-portal-gnome ];
       };
-
-      programs.niri = {
-        enable = true;
-        package = pkgs.niri;
-        useNautilus = true;
-      };
     };
 }

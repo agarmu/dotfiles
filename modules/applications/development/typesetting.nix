@@ -142,7 +142,6 @@
         prequery # Typst preprocessor
         typstyle # typst formatter
         typst-live # hot reload for typst
-        typstwriter # ide for typst
         tytanic # tests for typst
         marksman # Markdown LSP
         ltex-ls-plus # grammar/spell checking LSP (LanguageTool)

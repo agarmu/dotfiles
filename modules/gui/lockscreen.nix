@@ -93,11 +93,6 @@
               timeout = 200;
               on-timeout = "${lib.getExe pkgs.hyprlock}";
             }
-            {
-              timeout = 300;
-              on-timeout = "niri msg action power-off-monitors";
-              on-resume = "niri msg action power-on-monitors";
-            }
           ];
         };
       };

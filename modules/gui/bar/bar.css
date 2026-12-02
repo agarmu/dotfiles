@@ -21,33 +21,6 @@
     padding: 0.2rem 1rem;
 }
 
-/* modules-left */
-
-
-#workspaces {
-    margin-left: 1rem;
-    margin-right: 1rem;
-    border-radius: 10px;
-}
-
-#workspaces button {
-    color: @text;
-    padding: 0.2rem 0.2rem;
-}
-
-#workspaces button.active {
-    color: @mauve;
-}
-
-#workspaces button:hover {
-    background-color: alpha(@base, 0.95);
-}
-
-#window {
-    border-radius: 10px;
-}
-
-/* right */
 #idle_inhibitor {
     border-radius: 10px;
     margin-right: 0.5rem;

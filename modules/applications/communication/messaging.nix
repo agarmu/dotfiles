@@ -5,10 +5,7 @@
       needsShamefulConfig = pkgs.stdenv.hostPlatform.isLinux && pkgs.stdenv.hostPlatform.isAarch64;
     in
     {
-      home.packages = [
-        (if needsShamefulConfig then pkgs.slk else pkgs.slack)
-        pkgs.sable
-      ];
+      home.packages = [ pkgs.sable ] ++ pkgs.lib.optional (!needsShamefulConfig) pkgs.slack;
       # SHAME ON DISCORD!
       programs.vesktop = {
         enable = needsShamefulConfig;

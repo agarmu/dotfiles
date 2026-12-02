@@ -40,6 +40,7 @@
     imports = [
       inputs.apple-silicon.nixosModules.default
     ];
+    boot.kernelParams = [ "appledrm.show_notch=1" ];
     boot.loader.efi.canTouchEfiVariables = lib.mkForce false;
     hardware.asahi.extractPeripheralFirmware = false;
   };

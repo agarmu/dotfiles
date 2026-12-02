@@ -8,10 +8,7 @@
         position = "top";
         spacing = 0;
 
-        modules-left = [
-          "niri/workspaces"
-          "idle_inhibitor"
-        ];
+        modules-left = [ "idle_inhibitor" ];
         modules-center = [ ];
         modules-right = [
           "systemd-failed-units"
