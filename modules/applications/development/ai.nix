@@ -104,6 +104,30 @@
           };
         };
       };
+      programs.opencode = {
+        enable = true;
+        mutableSettings = true;
+        settings = {
+          autoupdate = false; # managed by nix
+          share = "disabled";
+          plugin = [
+            (pkgs.writeText "jj-snap.js" ''
+              export const JjSnap = async ({ directory }) => ({
+                "tool.execute.after": async () => {
+                  try {
+                    const proc = Bun.spawn([${builtins.toJSON (lib.getExe pkgs.jj-snap)}], {
+                      stdin: new Blob([JSON.stringify({ cwd: directory })]),
+                      stdout: "ignore",
+                      stderr: "ignore",
+                    });
+                    await proc.exited;
+                  } catch {}
+                },
+              });
+            '')
+          ];
+        };
+      };
 
       programs.agent-skills = {
         enable = true;
@@ -120,6 +144,7 @@
         ];
         targets.agents.enable = true;
         targets.claude.enable = true;
+        targets.opencode.enable = true;
       };
 
       home.packages = with pkgs; [
