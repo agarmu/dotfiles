@@ -21,6 +21,16 @@
         xh # HTTP client
         gping # graphical ping
         whois
+        # capture / MITM
+        tcpdump # packet capture
+        ngrep # grep for network traffic
+        mitmproxy # interactive HTTPS proxy
+        bandwhich # per-process bandwidth usage
+        # recon / scanning
+        masscan # fast port scanner
+        rustscan # fast port scanner (nmap frontend)
+        arp-scan # ARP host discovery
+        netcat-gnu # GNU netcat
       ];
       home.shellAliases.ping = "${pkgs.gping}/bin/gping";
     };

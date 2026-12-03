@@ -8,4 +8,12 @@
       };
       users.users.mukul.extraGroups = [ "wireshark" ];
     };
+  flake.modules.homeManager.base =
+    { pkgs, ... }:
+    {
+      home.packages = with pkgs; [
+        wireshark-cli # tshark, dumpcap, etc.
+        termshark # TUI for tshark
+      ];
+    };
 }
