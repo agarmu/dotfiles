@@ -23,6 +23,7 @@ in
   papercut = callPackage ./papercut { };
   prequery = callPackage ./prequery { };
   # qman = callPackage ./qman { };
+  rex = callPackage ./rex { };
   why = callPackage ./why { };
   zotero-addons = callPackage ./zotero-addons { };
 }

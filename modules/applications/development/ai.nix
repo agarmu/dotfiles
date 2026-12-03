@@ -152,4 +152,15 @@
         herdr
       ];
     };
+
+  flake.modules.darwin.gui =
+    { pkgs, ... }:
+    {
+      environment.systemPackages = [ pkgs.rex ];
+      # disable autoupdate
+      system.defaults.CustomUserPreferences."com.superlogical.rex" = {
+        SUEnableAutomaticChecks = false;
+        SUAutomaticallyUpdate = false;
+      };
+    };
 }
