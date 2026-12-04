@@ -15,7 +15,7 @@ let
     pfx: lb: ub:
     map (x: "${pfx}${padn 2 x}") (lib.lists.range lb ub);
   serverNames = (serverrange "mc" 18 21) ++ (serverrange "borg" 1 24) ++ (serverrange "xinu" 1 21);
-  github = {
+  bad-ssh-no-pq = {
     PubkeyAcceptedAlgorithms = "-ssh-mldsa44-ed25519*";
   };
   servers = builtins.listToAttrs (map purdueCSSystem serverNames) // {
@@ -28,8 +28,10 @@ let
       hostname = "vps.mukulagarwal.net";
       user = "mukul";
     };
-    "github.com" = github;
-    "gh-test" = github // {
+    "github.com" = bad-ssh-no-pq // {
+      user = "git";
+    };
+    "gh-test" = bad-ssh-no-pq // {
       hostname = "github.com";
       user = "git";
     };
@@ -41,6 +43,10 @@ let
     "data" = {
       hostname = "data.cs.purdue.edu";
       user = "agarw396";
+    };
+    "hp-aio" = bad-ssh-no-pq // {
+      hostname = "hp-all-in-one.tail7434b.ts.net";
+      user = "mukul";
     };
     "phack" = {
       hostname = "phack.sh";
