@@ -68,7 +68,7 @@
         bind C-p previous-window
         bind C-n next-window
 
-        # Appearance is supplied by the Catppuccin Mocha plugin.
+        # Appearance is supplied by the Catppuccin plugin.
         set -g status-position bottom
         set -g status-justify left
       '';

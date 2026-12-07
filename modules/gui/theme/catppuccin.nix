@@ -4,7 +4,7 @@ let
     catppuccin = {
       enable = true;
       autoEnable = true;
-      flavor = "mocha";
+      flavor = "latte";
       accent = "mauve";
     };
   };
@@ -33,7 +33,7 @@ in
     # Nixvim configures its own Catppuccin plugin.
     catppuccin.nvim.enable = false;
   };
-  flake.modules.homeManager.linuxGui = { pkgs, ... }: {
+  flake.modules.homeManager.linuxGui = { config, pkgs, ... }: {
     gtk = {
       enable = true;
       font = {
@@ -42,10 +42,10 @@ in
         size = 12;
       };
       theme = {
-        name = "catppuccin-mocha-mauve-standard+default";
+        name = "catppuccin-${config.catppuccin.flavor}-${config.catppuccin.accent}-standard+default";
         package = pkgs.catppuccin-gtk.override {
-          accents = [ "mauve" ];
-          variant = "mocha";
+          accents = [ config.catppuccin.accent ];
+          variant = config.catppuccin.flavor;
         };
       };
     };

@@ -51,7 +51,7 @@
         };
 
         opts = {
-          background = "dark";
+          background = if config.catppuccin.flavor == "latte" then "light" else "dark";
           number = true; # absolute line numbers
           signcolumn = "yes"; # always show, avoids layout shift
           cursorline = true; # highlight current line
@@ -354,7 +354,7 @@
         colorschemes.catppuccin = {
           enable = true;
           settings = {
-            flavour = "mocha";
+            flavour = config.catppuccin.flavor;
             term_colors = true;
 
             integrations = {

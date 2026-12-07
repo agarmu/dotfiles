@@ -7,7 +7,7 @@
       ...
     }:
     let
-      profileName = "catppuccin-mocha";
+      profileName = "catppuccin-${config.catppuccin.flavor}";
       terminalTheme = pkgs.catppuccin-terminal.override {
         font = "${pkgs.nordwand-mono}/share/fonts/truetype/NordwandMono-Regular.ttf";
         fontSize = 16;
@@ -24,7 +24,7 @@
         /bin/launchctl asuser "$(/usr/bin/id -u -- ${user})" \
           /usr/bin/sudo --user=${user} -- \
           /usr/bin/defaults write com.apple.Terminal 'Window Settings' \
-          -dict-add ${lib.escapeShellArg profileName} "$(/bin/cat ${terminalTheme}/share/terminal/catppuccin-mocha.terminal)"
+          -dict-add ${lib.escapeShellArg profileName} "$(/bin/cat ${terminalTheme}/share/terminal/${profileName}.terminal)"
       '';
     };
 }
