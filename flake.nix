@@ -84,7 +84,7 @@
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    stablePkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    stablePkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     treefmt-nix = {
       url = "github:numtide/treefmt-nix";
       inputs.nixpkgs.follows = "nixpkgs";
